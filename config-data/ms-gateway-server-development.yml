@@ -23,3 +23,12 @@ spring:
               predicates: 
                 - Path=/categoria/**
 
+  routes:
+            - id: ms-catalogo-service
+              uri: lb://ms-catalogo-service
+              predicates:
+                - Path=/categoria/**
+            - id: ms-producto-service
+              uri: lb://ms-producto-service
+              predicates:
+                - Path=/producto/**

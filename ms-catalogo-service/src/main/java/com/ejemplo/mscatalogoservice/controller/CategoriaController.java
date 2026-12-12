@@ -3,16 +3,21 @@ package com.ejemplo.mscatalogoservice.controller;
 import com.ejemplo.mscatalogoservice.entity.Categoria;
 import com.ejemplo.mscatalogoservice.service.CategoriaService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-
+@Slf4j
 @RestController
 @RequestMapping("/categoria")
 @RequiredArgsConstructor
 public class CategoriaController {
 
     private final CategoriaService categoriaService;
+
+    @Value("${server.port}")
+    private String puerto;
 
     @GetMapping
     public ResponseEntity<List<Categoria>> listar() {
@@ -21,6 +26,7 @@ public class CategoriaController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Categoria> buscar(@PathVariable Integer id) {
+        log.info("Categoria {} atendida por la instancia del puerto {}", id, puerto);
         return categoriaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
