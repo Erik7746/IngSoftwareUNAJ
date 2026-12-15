@@ -1,0 +1,56 @@
+<section class="card">
+  <h2>{{ editandoId() ? 'Editar producto' : 'Nuevo producto' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="form">
+    <label>
+      Nombre
+      <input formControlName="nombre" placeholder="Ej. Refrigeradora">
+    </label>
+    <label>
+      Precio
+      <input type="number" step="0.01" formControlName="precio">
+    </label>
+    <label>
+      Categoría
+      <select formControlName="categoriaId">
+        <option [ngValue]="0" disabled>Seleccione</option>
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </label>
+    @if (form.touched && form.invalid) {
+      <small class="error">Complete nombre, precio mayor a 0 y categoría</small>
+    }
+    <div class="acciones">
+      <button type="submit">{{ editandoId() ? 'Actualizar' : 'Guardar' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Productos</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Categoría</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (p of productos(); track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.nombre }}</td>
+          <td>{{ p.precio | number: '1.2-2' }}</td>
+          <td>{{ p.categoria?.nombre }}</td>
+          <td class="acciones">
+            <button class="secundario" (click)="editar(p)">Editar</button>
+            <button class="peligro" (click)="eliminar(p)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5">No hay productos registrados</td></tr>
+      }
+    </tbody>
+  </table>
+</section>

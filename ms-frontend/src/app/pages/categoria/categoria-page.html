@@ -1,0 +1,41 @@
+<section class="card">
+  <h2>{{ editandoId() ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="form">
+    <label>
+      Nombre
+      <input formControlName="nombre" placeholder="Ej. Línea blanca">
+    </label>
+    @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+      <small class="error">El nombre es obligatorio</small>
+    }
+    <div class="acciones">
+      <button type="submit">{{ editandoId() ? 'Actualizar' : 'Guardar' }}</button>
+      @if (editandoId()) {
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Categorías</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (c of categorias(); track c.id) {
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.nombre }}</td>
+          <td class="acciones">
+            <button class="secundario" (click)="editar(c)">Editar</button>
+            <button class="peligro" (click)="eliminar(c)">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="3">No hay categorías registradas</td></tr>
+      }
+    </tbody>
+  </table>
+</section>

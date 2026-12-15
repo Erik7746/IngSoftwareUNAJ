@@ -1,0 +1,21 @@
+<header class="barra">
+  <strong>Microservicios · Frontend</strong>
+  <nav>
+    <a routerLink="/categorias" routerLinkActive="activo">Categorías</a>
+    <a routerLink="/productos" routerLinkActive="activo">Productos</a>
+  </nav>
+</header>
+
+@if (loading.cargando()) {
+  <div class="cargando">Cargando…</div>
+}
+
+@if (notificacion.actual(); as n) {
+  <div class="aviso" [class.error]="n.tipo === 'error'" (click)="notificacion.cerrar()">
+    {{ n.mensaje }}
+  </div>
+}
+
+<main class="contenido">
+  <router-outlet />
+</main>

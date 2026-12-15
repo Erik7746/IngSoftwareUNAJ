@@ -1,18 +1,42 @@
 server:
   port: 8080
- 
+
 eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
   instance:
     hostname: localhost
- 
+
 spring:
   cloud:
     gateway:
       server:
         webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - http://localhost:4200
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders:
+                  - Content-Type
+                  - Authorization
+                  - X-Request-Id
+                  - X-Client
+                exposedHeaders:
+                  - X-Gateway
+                allowCredentials: true
+                maxAge: 3600
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+            - AddResponseHeader=X-Gateway, ms-gateway-server
           discovery:
             locator:
               enabled: true
@@ -20,7 +44,7 @@ spring:
           routes:
             - id: ms-catalogo-service
               uri: lb://ms-catalogo-service
-              predicates: 
+              predicates:
                 - Path=/categoria/**
             - id: ms-producto-service
               uri: lb://ms-producto-service
